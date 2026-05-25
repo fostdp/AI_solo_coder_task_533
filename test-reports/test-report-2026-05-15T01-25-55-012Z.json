@@ -1,0 +1,306 @@
+{
+  "generatedAt": "2026-05-15T01:25:55.012Z",
+  "summary": {
+    "totalPassed": 38,
+    "totalTests": 42
+  },
+  "suites": [
+    {
+      "name": "HP Model Tests",
+      "passed": 6,
+      "total": 8,
+      "results": [
+        {
+          "name": "中性pH下能量最低",
+          "passed": true,
+          "message": "中性pH能量(-5.00)低于酸性(0.00)和碱性(3.00)",
+          "timestamp": "2026-05-15T01:25:53.064Z"
+        },
+        {
+          "name": "极端pH值导致能量升高",
+          "passed": true,
+          "message": "极端pH值下能量显著升高: 酸性=5.00, 碱性=8.00",
+          "timestamp": "2026-05-15T01:25:53.064Z"
+        },
+        {
+          "name": "高温导致蛋白质展开",
+          "passed": true,
+          "message": "100°C时能量(1.15)比37°C时高2.15",
+          "timestamp": "2026-05-15T01:25:53.106Z"
+        },
+        {
+          "name": "能量随温度变化趋势合理",
+          "passed": false,
+          "message": "温度过低或过高都会导致能量升高，中间温度能量最低",
+          "timestamp": "2026-05-15T01:25:53.106Z"
+        },
+        {
+          "name": "疏水残基发生聚集",
+          "passed": true,
+          "message": "H-H相邻接触对数: 8 (9个H残基)",
+          "timestamp": "2026-05-15T01:25:53.127Z"
+        },
+        {
+          "name": "平均每个疏水残基接触数>0.5",
+          "passed": true,
+          "message": "平均接触数: 0.89",
+          "timestamp": "2026-05-15T01:25:53.127Z"
+        },
+        {
+          "name": "蒙特卡洛接受率在合理范围(10%-90%)",
+          "passed": false,
+          "message": "实际接受率: 100.0%",
+          "timestamp": "2026-05-15T01:25:53.127Z"
+        },
+        {
+          "name": "折叠过程中能量降低",
+          "passed": true,
+          "message": "初始能量: 0.00, 最终能量: 0.00",
+          "timestamp": "2026-05-15T01:25:53.127Z"
+        }
+      ]
+    },
+    {
+      "name": "Performance Tests",
+      "passed": 8,
+      "total": 10,
+      "results": [
+        {
+          "name": "20残基序列>1000 FPS",
+          "passed": true,
+          "metrics": {
+            "FPS": "45171.2"
+          },
+          "timestamp": "2026-05-15T01:25:53.621Z"
+        },
+        {
+          "name": "50残基序列>500 FPS",
+          "passed": true,
+          "metrics": {
+            "FPS": "11286.9"
+          },
+          "timestamp": "2026-05-15T01:25:53.622Z"
+        },
+        {
+          "name": "100残基序列>200 FPS",
+          "passed": true,
+          "metrics": {
+            "FPS": "3117.5"
+          },
+          "timestamp": "2026-05-15T01:25:53.622Z"
+        },
+        {
+          "name": "200残基序列>50 FPS",
+          "passed": true,
+          "metrics": {
+            "FPS": "826.4"
+          },
+          "timestamp": "2026-05-15T01:25:53.622Z"
+        },
+        {
+          "name": "性能可扩展性合理(>2%)",
+          "passed": false,
+          "metrics": {
+            "200残基/20残基性能比": "1.8%"
+          },
+          "timestamp": "2026-05-15T01:25:53.622Z"
+        },
+        {
+          "name": "200残基序列内存使用<10MB",
+          "passed": true,
+          "metrics": {
+            "内存增量": "0.76 MB"
+          },
+          "timestamp": "2026-05-15T01:25:54.834Z"
+        },
+        {
+          "name": "算法复杂度接近线性(O(N))",
+          "passed": false,
+          "metrics": {
+            "实际复杂度比": "20.3",
+            "期望线性比": 8,
+            "状态": "超线性"
+          },
+          "timestamp": "2026-05-15T01:25:54.981Z"
+        },
+        {
+          "name": "所有氨基酸都有坐标",
+          "passed": true,
+          "metrics": {
+            "有效点数": 20
+          },
+          "timestamp": "2026-05-15T01:25:54.983Z"
+        },
+        {
+          "name": "所有氨基酸类型正确",
+          "passed": true,
+          "metrics": {
+            "H类型": 12,
+            "P类型": 8
+          },
+          "timestamp": "2026-05-15T01:25:54.983Z"
+        },
+        {
+          "name": "序列长度正确",
+          "passed": true,
+          "metrics": {
+            "期望": 20,
+            "实际": 20
+          },
+          "timestamp": "2026-05-15T01:25:54.983Z"
+        }
+      ]
+    },
+    {
+      "name": "Backend Storage Tests",
+      "passed": 24,
+      "total": 24,
+      "results": [
+        {
+          "name": "创建模拟记录返回有效ID",
+          "passed": true,
+          "message": "ID: 6",
+          "timestamp": "2026-05-15T01:25:54.996Z"
+        },
+        {
+          "name": "创建模拟记录返回创建时间",
+          "passed": true,
+          "message": "创建时间: 2026-05-15T01:25:54.995Z",
+          "timestamp": "2026-05-15T01:25:54.996Z"
+        },
+        {
+          "name": "所有必填字段存在",
+          "passed": true,
+          "message": "必填字段: id, sequence, ph, temperature, created_at",
+          "timestamp": "2026-05-15T01:25:54.996Z"
+        },
+        {
+          "name": "序列数据正确",
+          "passed": true,
+          "message": "序列长度: 34",
+          "timestamp": "2026-05-15T01:25:54.996Z"
+        },
+        {
+          "name": "pH值数值正确",
+          "passed": true,
+          "message": "pH: 7",
+          "timestamp": "2026-05-15T01:25:54.996Z"
+        },
+        {
+          "name": "温度数值正确",
+          "passed": true,
+          "message": "温度: 37°C",
+          "timestamp": "2026-05-15T01:25:54.996Z"
+        },
+        {
+          "name": "ID类型正确",
+          "passed": true,
+          "message": "ID类型: number, 值: 6",
+          "timestamp": "2026-05-15T01:25:54.996Z"
+        },
+        {
+          "name": "更新模拟记录成功",
+          "passed": true,
+          "message": "更新状态: true",
+          "timestamp": "2026-05-15T01:25:54.999Z"
+        },
+        {
+          "name": "得分字段正确更新",
+          "passed": true,
+          "message": "期望: 850, 实际: 850",
+          "timestamp": "2026-05-15T01:25:54.999Z"
+        },
+        {
+          "name": "能量字段正确更新",
+          "passed": true,
+          "message": "期望: -5.5, 实际: -5.5",
+          "timestamp": "2026-05-15T01:25:54.999Z"
+        },
+        {
+          "name": "步数字段正确更新",
+          "passed": true,
+          "message": "期望: 500, 实际: 500",
+          "timestamp": "2026-05-15T01:25:54.999Z"
+        },
+        {
+          "name": "完成时间字段被设置",
+          "passed": true,
+          "message": "完成时间: 2026-05-15 01:25:54",
+          "timestamp": "2026-05-15T01:25:54.999Z"
+        },
+        {
+          "name": "返回模拟记录列表",
+          "passed": true,
+          "message": "记录数: 9",
+          "timestamp": "2026-05-15T01:25:55.007Z"
+        },
+        {
+          "name": "所有记录都有基本字段",
+          "passed": true,
+          "message": "id, ph, temperature 字段完整",
+          "timestamp": "2026-05-15T01:25:55.007Z"
+        },
+        {
+          "name": "记录按创建时间降序排列",
+          "passed": true,
+          "message": "最新记录在前",
+          "timestamp": "2026-05-15T01:25:55.007Z"
+        },
+        {
+          "name": "限制记录数量生效",
+          "passed": true,
+          "message": "限制2条, 实际返回2条",
+          "timestamp": "2026-05-15T01:25:55.007Z"
+        },
+        {
+          "name": "所有字段类型正确",
+          "passed": true,
+          "message": "字段类型符合数据库设计",
+          "timestamp": "2026-05-15T01:25:55.008Z"
+        },
+        {
+          "name": "pH值在有效范围内",
+          "passed": true,
+          "message": "pH范围: 0-14, 实际: 7",
+          "timestamp": "2026-05-15T01:25:55.008Z"
+        },
+        {
+          "name": "温度在有效范围内",
+          "passed": true,
+          "message": "温度范围: >=0, 实际: 37°C",
+          "timestamp": "2026-05-15T01:25:55.008Z"
+        },
+        {
+          "name": "得分非负",
+          "passed": true,
+          "message": "得分: 850",
+          "timestamp": "2026-05-15T01:25:55.008Z"
+        },
+        {
+          "name": "步数非负",
+          "passed": true,
+          "message": "步数: 500",
+          "timestamp": "2026-05-15T01:25:55.008Z"
+        },
+        {
+          "name": "空序列被拒绝或处理",
+          "passed": true,
+          "message": "空序列应能创建或抛出错误",
+          "timestamp": "2026-05-15T01:25:55.010Z"
+        },
+        {
+          "name": "无效ID返回undefined或null",
+          "passed": true,
+          "message": "无效ID查询返回: undefined",
+          "timestamp": "2026-05-15T01:25:55.011Z"
+        },
+        {
+          "name": "更新不存在的记录返回false",
+          "passed": true,
+          "message": "结果: false",
+          "timestamp": "2026-05-15T01:25:55.011Z"
+        }
+      ]
+    }
+  ]
+}

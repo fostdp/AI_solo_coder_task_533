@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蛋白质折叠可视化游戏</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧬 蛋白质折叠可视化游戏</h1>
+      <p>探索HP模型，观察肽链在不同环境条件下的折叠过程</p>
+    </header>
+
+    <div class="main-content">
+      <aside class="control-panel">
+        <div class="panel-section">
+          <h3>🧬 序列编辑</h3>
+          <div class="control-group">
+            <label>氨基酸序列 (H=疏水, P=亲水)</label>
+            <div class="sequence-editor">
+              <textarea id="sequenceInput" rows="3" placeholder="例如: HHPHPHPH..."></textarea>
+              <div class="sequence-info">
+                <span>长度: <strong id="seqLength">0</strong></span>
+                <span>H: <strong id="hCount">0</strong></span>
+                <span>P: <strong id="pCount">0</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>预设模板</label>
+            <div class="preset-buttons">
+              <button class="btn-preset" data-preset="HYDROPHOBIC_CORE">疏水核心</button>
+              <button class="btn-preset" data-preset="POLAR_SURFACE">亲水表面</button>
+              <button class="btn-preset" data-preset="ALTERNATING">交替排列</button>
+              <button class="btn-preset" data-preset="ALL_H">全疏水</button>
+              <button class="btn-preset" data-preset="ALL_P">全亲水</button>
+              <button class="btn-preset" data-preset="RANDOM">随机生成</button>
+            </div>
+          </div>
+          <div class="button-group">
+            <button id="applySequenceBtn" class="btn btn-primary">应用序列</button>
+            <button id="clearSequenceBtn" class="btn btn-secondary">清空</button>
+          </div>
+          <div id="sequenceError" class="error-message" style="display: none;"></div>
+        </div>
+
+        <div class="panel-section">
+          <h3>⚙️ 环境参数</h3>
+          <div class="control-group">
+            <label>pH 值: <span id="phValue">7.0</span></label>
+            <input type="range" id="phSlider" min="1" max="14" value="7" step="0.1">
+            <div class="range-labels">
+              <span>酸性</span>
+              <span>中性</span>
+              <span>碱性</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>温度: <span id="tempValue">37</span>°C</label>
+            <input type="range" id="tempSlider" min="0" max="100" value="37" step="1">
+            <div class="range-labels">
+              <span>冷</span>
+              <span>体温</span>
+              <span>热</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>🎬 动画控制</h3>
+          <div class="control-group">
+            <label>速度: <span id="speedValue">10</span></label>
+            <input type="range" id="speedSlider" min="1" max="20" value="10" step="1">
+          </div>
+          <div class="button-group">
+            <button id="startBtn" class="btn btn-primary">▶ 开始</button>
+            <button id="pauseBtn" class="btn btn-secondary" disabled>⏸ 暂停</button>
+            <button id="resetBtn" class="btn btn-warning">🔄 重置</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>📊 实时状态</h3>
+          <div class="status-grid">
+            <div class="status-item">
+              <span class="label">状态:</span>
+              <span id="status" class="value">准备就绪</span>
+            </div>
+            <div class="status-item">
+              <span class="label">能量:</span>
+              <span id="energy" class="value">0</span>
+            </div>
+            <div class="status-item">
+              <span class="label">步数:</span>
+              <span id="steps" class="value">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>🏆 得分</h3>
+          <div class="score-display">
+            <div class="total-score">
+              <span class="score-value" id="score">-</span>
+              <span class="score-label">总分</span>
+            </div>
+            <div class="score-breakdown">
+              <div class="score-item">
+                <span class="small-label">稳定性:</span>
+                <span id="stabilityScore">-</span>
+              </div>
+              <div class="score-item">
+                <span class="small-label">速度:</span>
+                <span id="speedScore">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="canvas-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="sequence-bar">
+          <span class="sequence-label">氨基酸序列:</span>
+          <span id="sequenceDisplay" class="sequence-text"></span>
+        </div>
+      </main>
+
+      <aside class="history-panel">
+        <div class="panel-section">
+          <h3>📜 历史记录</h3>
+          <div class="history-table-container">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>条件</th>
+                  <th>得分</th>
+                  <th>步数</th>
+                  <th>时间</th>
+                </tr>
+              </thead>
+              <tbody id="historyTable">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>ℹ️ 游戏说明</h3>
+          <div class="info-content">
+            <p><strong>目标:</strong> 让肽链折叠成能量最低的稳定构象</p>
+            <p><strong>HP模型:</strong> H(疏水)氨基酸倾向于聚集在一起，P(亲水)氨基酸倾向于在表面</p>
+            <p><strong>得分规则:</strong></p>
+            <ul>
+              <li>能量越低，稳定性得分越高</li>
+              <li>折叠越快，速度得分越高</li>
+            </ul>
+            <p><strong>提示:</strong></p>
+            <ul>
+              <li>中性pH和体温通常是最佳条件</li>
+              <li>极端条件可能导致折叠失败</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="js/quadtree.js"></script>
+  <script src="js/hp-model.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/animation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
